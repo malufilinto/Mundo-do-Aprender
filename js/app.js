@@ -185,6 +185,9 @@ function avancarTurno() {
   estado.turnoIndex = (estado.turnoIndex + 1) % estado.jogadores.length;
 }
 
+<script src="js/dados.js"></script>
+<script src="js/app.js"></script>
+
 // ==========================================
 // JOGO 1: SAPO NA LAGOA
 // ==========================================
