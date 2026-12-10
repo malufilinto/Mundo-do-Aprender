@@ -1,34 +1,253 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mundo do Aprender – Jogos pedagógicos</title>
-<meta name="description" content="Jogos pedagógicos gratuitos, sem cadastro e sem anúncios.">
-<link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mundo do Aprender — Jogos Educativos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-<header class="top">
-  <a href="#/" class="logo" aria-label="Mundo do Aprender – início">
-    <svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#4f46e5"/><path d="M9 19c5-2.5 11-1.500 15 2v16c-4-3.500-10-4.500-15-2z" fill="#ffd23f"/><path d="M39 19c-5-2.500-11-1.500-15 2v16c4-3.500 10-4.500 15-2z" fill="#fff"/><circle cx="24" cy="11" r="4.500" fill="#ff7a3d"/></svg>
-    <span>Mundo do <b>Aprender</b></span>
-  </a>
-  <nav>
-    <a href="#/">Início</a>
-    <button data-scroll="jogos">Jogos</button>
-    <button data-scroll="sobre">Para professores</button>
-  </nav>
-</header>
-<main id="app"></main>
-<footer>Mundo do Aprender · Sem cadastro, sem anúncios, sem coleta de dados.</footer>
+  <header class="topo">
+    <div class="container topo-inner">
+      <button id="btn-home" class="logo-btn" title="Voltar ao início">
+        <span class="logo-icone">🐸</span>
+        <div>
+          <h1>Mundo do Aprender</h1>
+          <p>Jogos interativos para a sala de aula</p>
+        </div>
+      </button>
+      <button id="btn-voltar-header" class="btn-secundario oculto">← Trocar Jogo / Matéria</button>
+    </div>
+  </header>
 
-<script src="js/app.js"></script>
-<!-- Para adicionar um jogo novo: crie js/games/seu-jogo.js e inclua uma linha abaixo -->
-<script src="js/games/verdadeiro-falso.js"></script>
-<script src="js/games/escada-do-saber.js"></script>
-<script src="js/games/forca-dos-baloes.js"></script>
-<script src="js/games/linha-do-tempo.js"></script>
-<script src="js/games/caca-palavras.js"></script>
-<script>Portal.start();</script>
+  <main class="container">
+    <!-- TELA 1: CONFIGURAÇÃO DE CONTEÚDOS E JOGOS -->
+    <section id="tela-inicio" class="tela ativa">
+      <div class="banner-quebra-gelo">
+        <div>
+          <span class="badge-especial">Momento Tédio / Quebra-Gelo</span>
+          <h2>O que você prefere?</h2>
+          <p>Dilemas divertidos para debater e votar com a turma sem precisar escolher matéria.</p>
+        </div>
+        <button id="btn-abrir-prefere" class="btn-destaque-roxo">Iniciar Votação 🎲</button>
+      </div>
+
+      <div class="painel-passo">
+        <div class="passo-header">
+          <span class="numero-passo">1</span>
+          <div>
+            <h2>Escolha as matérias e conteúdos</h2>
+            <p>Marque um tema ou misture várias matérias para fazer uma revisão geral!</p>
+          </div>
+          <div class="acoes-selecao">
+            <button id="btn-selecionar-tudo" class="btn-mini">Marcar Tudo</button>
+            <button id="btn-limpar-tudo" class="btn-mini">Limpar</button>
+          </div>
+        </div>
+
+        <div id="grid-materias" class="grid-materias">
+          <!-- Preenchido via JS -->
+        </div>
+      </div>
+
+      <div class="painel-passo">
+        <div class="passo-header">
+          <span class="numero-passo">2</span>
+          <div>
+            <h2>Modo de Jogo</h2>
+            <p>Jogue individualmente ou divida a turma em até 4 equipes.</p>
+          </div>
+        </div>
+
+        <div class="modo-jogadores-box">
+          <div class="botoes-modo">
+            <button class="btn-modo ativo" data-modo="solo">👤 Modo Solo</button>
+            <button class="btn-modo" data-modo="equipes">🏆 Modo Equipes</button>
+          </div>
+
+          <div id="config-equipes" class="config-equipes oculto">
+            <label for="qtd-equipes">Quantidade de equipes:</label>
+            <select id="qtd-equipes">
+              <option value="2">2 Equipes</option>
+              <option value="3">3 Equipes</option>
+              <option value="4">4 Equipes</option>
+            </select>
+            <div id="inputs-nomes-equipes" class="inputs-nomes-equipes"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="painel-passo">
+        <div class="passo-header">
+          <span class="numero-passo">3</span>
+          <div>
+            <h2>Escolha o Jogo</h2>
+            <p id="status-jogos-disponiveis">Selecione pelo menos 1 tema acima para liberar os jogos.</p>
+          </div>
+        </div>
+
+        <div class="grid-jogos">
+          <button class="card-jogo bloqueado" data-jogo="sapo" disabled>
+            <span class="jogo-icone">🐸</span>
+            <h3>Sapo na Lagoa</h3>
+            <p>Pule entre as vitórias-régias (A ou B) por 10 rodadas até alcançar a pedra e comer a mosca!</p>
+            <span class="status-tag">Selecione um tema</span>
+          </button>
+
+          <button class="card-jogo bloqueado" data-jogo="vf" disabled>
+            <span class="jogo-icone">⚡</span>
+            <h3>Verdadeiro ou Falso</h3>
+            <p>Julgue afirmações rápidas das matérias escolhidas e acumule pontos para sua equipe.</p>
+            <span class="status-tag">Selecione um tema</span>
+          </button>
+
+          <button class="card-jogo bloqueado" data-jogo="forca" disabled>
+            <span class="jogo-icone">🔤</span>
+            <h3>Forca sem Dica</h3>
+            <p>Desafio puro de vocabulário e ortografia usando apenas a etiqueta da matéria como referência.</p>
+            <span class="status-tag">Selecione um tema</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELA 2: JOGO SAPO NA LAGOA -->
+    <section id="tela-sapo" class="tela">
+      <div class="barra-status-jogo">
+        <span id="sapo-tag-materia" class="tag-materia">Matéria</span>
+        <div id="sapo-turno-atual" class="turno-banner">Vez de: Jogador Solo</div>
+        <span id="sapo-contador" class="contador-rodada">Meta: 10 vitórias-régias</span>
+      </div>
+
+      <!-- Cenário Visual do Lago -->
+      <div class="cenario-lago">
+        <div class="margem-inicio">🌿 Início</div>
+        <div id="trilha-lago" class="trilha-lago">
+          <!-- 10 vitórias-régias + sapos gerados via JS -->
+        </div>
+        <div class="pedra-final" id="pedra-final">
+          <span class="mosca-alvo" id="mosca-alvo">🪰</span>
+          <span class="pedra-emoji">🪨</span>
+          <small>Chegada!</small>
+        </div>
+      </div>
+
+      <div class="card-pergunta-sapo">
+        <h3 id="sapo-pergunta">Pergunta aqui...</h3>
+        <div id="sapo-feedback" class="feedback-banner oculto"></div>
+
+        <div class="opcoes-vitoria-regia">
+          <button id="btn-sapo-a" class="btn-vitoria-regia esquerda">
+            <span class="direcao-label">⬅️ Vitória-Régia da Esquerda (A)</span>
+            <strong id="texto-sapo-a">Opção A</strong>
+          </button>
+
+          <button id="btn-sapo-b" class="btn-vitoria-regia direita">
+            <span class="direcao-label">Vitória-Régia da Direita (B) ➡️</span>
+            <strong id="texto-sapo-b">Opção B</strong>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELA 3: JOGO VERDADEIRO OU FALSO -->
+    <section id="tela-vf" class="tela">
+      <div class="barra-status-jogo">
+        <span id="vf-tag-materia" class="tag-materia">Matéria</span>
+        <div id="vf-turno-atual" class="turno-banner">Vez de: Jogador Solo</div>
+        <span id="vf-contador" class="contador-rodada">Questão 1 / 16</span>
+      </div>
+
+      <div id="vf-placar-equipes" class="mini-placar"></div>
+
+      <div class="card-central-jogo">
+        <h3 id="vf-afirmacao">Afirmação aqui...</h3>
+        <div id="vf-feedback" class="feedback-banner oculto"></div>
+
+        <div class="botoes-vf">
+          <button id="btn-verdadeiro" class="btn-vf verdadeiro">✅ Verdadeiro</button>
+          <button id="btn-falso" class="btn-vf falso">❌ Falso</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELA 4: JOGO FORCA SEM DICA -->
+    <section id="tela-forca" class="tela">
+      <div class="barra-status-jogo">
+        <span id="forca-tag-materia" class="tag-materia">Matéria</span>
+        <div id="forca-turno-atual" class="turno-banner">Vez de: Jogador Solo</div>
+        <span id="forca-contador" class="contador-rodada">Palavra 1 / 10</span>
+      </div>
+
+      <div id="forca-placar-equipes" class="mini-placar"></div>
+
+      <div class="card-central-jogo">
+        <div class="forca-status-vidas">
+          <span>Tentativas restantes:</span>
+          <strong id="forca-vidas">❤️❤️❤️❤️❤️❤️</strong>
+        </div>
+
+        <div id="forca-palavra-display" class="palavra-oculta">_ _ _ _ _</div>
+        <div id="forca-feedback" class="feedback-banner oculto"></div>
+        <div id="forca-teclado" class="teclado-forca"></div>
+      </div>
+    </section>
+
+    <!-- TELA 5: O QUE VOCÊ PREFERE? -->
+    <section id="tela-prefere" class="tela">
+      <div class="barra-status-jogo">
+        <span class="tag-materia roxo">🎲 Quebra-Gelo da Turma</span>
+        <span id="prefere-contador" class="contador-rodada">Pergunta 1 / 25</span>
+        <button id="btn-proxima-prefere" class="btn-mini">Próxima Pergunta ➡️</button>
+      </div>
+
+      <div class="card-central-jogo">
+        <h2>O que você prefere?</h2>
+        <p class="sub-instrucao">Clique na opção escolhida por cada aluno para contabilizar os votos da sala!</p>
+
+        <div class="arena-prefere">
+          <div class="carta-prefere azul">
+            <h3 id="prefere-texto-a">Opção A</h3>
+            <div class="votos-display"><span id="votos-a">0</span> votos</div>
+            <button id="btn-votar-a" class="btn-votar">+1 Voto aqui 🙋</button>
+          </div>
+
+          <div class="vs-badge">OU</div>
+
+          <div class="carta-prefere laranja">
+            <h3 id="prefere-texto-b">Opção B</h3>
+            <div class="votos-display"><span id="votos-b">0</span> votos</div>
+            <button id="btn-votar-b" class="btn-votar">+1 Voto aqui 🙋</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELA 6: PLACAR FINAL COM MEME -->
+    <section id="tela-final" class="tela">
+      <div class="card-final">
+        <h2 id="titulo-final">Fim de Jogo!</h2>
+        <p id="subtitulo-final">Confira o resultado da turma:</p>
+
+        <div class="meme-box">
+          <img id="meme-imagem" src="" alt="Meme de reação" />
+          <p id="meme-legenda" class="meme-legenda"></p>
+        </div>
+
+        <div id="ranking-final" class="ranking-final"></div>
+
+        <div class="acoes-finais">
+          <button id="btn-jogar-novamente" class="btn-primario">Jogar Novamente 🔄</button>
+          <button id="btn-escolher-outro" class="btn-secundario">Escolher Outra Matéria / Jogo</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="dados.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
